@@ -1153,3 +1153,39 @@ public link from the Mac returned **200** in 0.19 s.
 
 Not done: the floating `node:22-bookworm-slim` tag was never checked for whether it already
 pointed at 22.23.4. Pinning made that question moot.
+
+---
+
+## Session 13 — 2026-12-26 — security update: Node 22.24.0 and every package
+
+A weekly check of the home machines flagged Rummy's Node 22.23.4 and ws 8.17.1. Davin approved the update.
+
+**The flag was too small.** The check knew only Node, ws and socket.io. `npm audit` on the lock file found
+9 vulnerable packages in the server (1 critical, 6 high, 2 moderate), among them `engine.io` 6.6.4 and
+`socket.io-parser` 4.2.4, which read whatever a visitor sends. The check now covers those two as well.
+
+**Changed (PR #29, merged as 66195f0):** Node 22.24.0 in both Dockerfile stages, and `npm update` for the server and
+the client: ws 8.23.4, engine.io 6.6.13, socket.io 4.8.4, socket.io-parser 4.2.8, express 5.3.0. No major versions.
+The server's audit is now 0. The client's still names `vite` 5 with `esbuild`, and `minimatch` under typescript-eslint 7:
+build tools that no visitor reaches, and fixing them means major upgrades. Left alone.
+Also the link to Empty Folder Projects that waited for the next update: join screen, About page, README.
+
+**Tested beside the live game, on a copy of `data/`.** Two scripted players, one over WebSocket and one over polling, and two AIs
+played four minutes on the old image and on the new one:
+
+```
+old: 336 states, 25 draws, 24 discards, 2 round-summary clicks, rounds 0-1, 0 errors
+new: 332 states, 23 draws, 23 discards, 2 round-summary clicks, rounds 0-1, 0 errors
+```
+
+- The first script drew one card in 22 s and stopped: it ignored a new state that arrived while it was still busy. Rewritten to look at the latest state every 0.7 s.
+- The first run against the old image died with "socket hang up": the container had only just started. Run again on its own.
+
+**Deployed 14:03 MST.** Nobody was connected (0 open sockets). The four data files are identical before and after (sha256). Healthy, 5 profiles,
+8 games, 1 tournament loaded, public page 200 with the new bundle.
+
+**WRONG THEORY: the update broke WebSocket on the public link.** After the deploy the test client got "websocket error" there, though
+not on the Pi itself. The cause is noBGP's proxy, which answers 403 to a client that doesn't look like a browser; the old ws 8.17.1 gets the same 403. Chromium
+on the public link gets its `101 Switching Protocols`.
+
+Not checked: a full game to the end, an iPhone, and a game by a person on the live version.
