@@ -1189,3 +1189,9 @@ not on the Pi itself. The cause is noBGP's proxy, which answers 403 to a client 
 on the public link gets its `101 Switching Protocols`.
 
 Not checked: a full game to the end, an iPhone, and a game by a person on the live version.
+
+### Later, 26 Dec: Dependabot also watches the client
+
+PR #9, open since 13 July, was closed: `main` already had the same or a newer version of every package in it. Looking at it showed
+that `dependabot.yml` named only `/`, so the browser half was never watched. Davin approved adding `/client`: weekly, minor and patch
+versions in one pull request, no major ones. Not seen yet: its first run.

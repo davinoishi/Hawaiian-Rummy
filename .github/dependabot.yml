@@ -11,3 +11,21 @@ updates:
         update-types:
           - "minor"
           - "patch"
+
+  # The part that runs in players' browsers. Major versions are left out: they need a person.
+  # The Docker build makes the client from source; the committed public/ needs `npm run client:build`.
+  - package-ecosystem: "npm"
+    directory: "/client"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
