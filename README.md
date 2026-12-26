@@ -2,6 +2,8 @@
 
 A multiplayer card game built with TypeScript, React, and Socket.IO. This is a version of Rummy I played as a kid with my family. Since its rules are unique, I had to build the game from scratch. This is altogether vibe coded with Claude Code.
 
+This game is one of the [Empty Folder Projects](https://emptyfolderprojects.ca).
+
 <img width="500" height="500" alt="hawaiian-rummy-logo" src="https://github.com/user-attachments/assets/be1f695c-bbb1-498e-9311-41e04a9dad60" />
 
 ## Live Demo
