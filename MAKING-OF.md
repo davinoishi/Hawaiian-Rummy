@@ -1204,3 +1204,20 @@ WRONG THEORY: #33 is harmless. A lint plugin, 0.4.26 to 0.5.8, listed as "minor"
 Dependabot now skips it.
 
 Also seen: `npm run lint` in the client has never worked here; ESLint finds no configuration file. Not changed.
+
+### Later, 26 Dec: Vite 7 in place of Dependabot's Vite 8
+
+Davin switched on Dependabot's security updates, and two pull requests came at once. #39 (typescript-eslint 8.77) was merged: `npm ci` works and
+the build gives the same bundle, byte for byte in name and hash, as the live one.
+
+**#38 (Vite 8) cannot install.** `npm ci` stops with `ERESOLVE`: `@vitejs/plugin-react` 4.7.0 accepts Vite 4 to 7. Replaced by Vite 5.1 → 7.3.8,
+the newest that the plugin takes and one with no known security entries. `npm audit` in the client: 0.
+
+- The first Vite 7 build failed too, with `EISDIR: illegal operation on a directory`: it tried to read `<link rel="preconnect" href="/">` as a file.
+  `vite-ignore` on that line fixes it.
+- Checked in Chromium, the old image beside the new one, without the live data: type a name, create a game, start it, the AIs play. Same on both, 0 console errors.
+  The first pair of screenshots proved less than it seemed: the old image was caught on the turn-order screen, the new one on the card table. Run again with the same wait.
+- The browser test of the new image was lost once: the cleanup line `pkill -f` matched its own shell.
+
+Not deployed: the live game still runs the Vite 5 bundle. The entries were about Vite's development server, which the live game does not run,
+so this can wait for the next update.
