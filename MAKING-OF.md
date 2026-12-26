@@ -1195,3 +1195,12 @@ Not checked: a full game to the end, an iPhone, and a game by a person on the li
 PR #9, open since 13 July, was closed: `main` already had the same or a newer version of every package in it. Looking at it showed
 that `dependabot.yml` named only `/`, so the browser half was never watched. Davin approved adding `/client`: weekly, minor and patch
 versions in one pull request, no major ones. Not seen yet: its first run.
+
+**Its first run, minutes later: four pull requests, none merged.** #32 (nanoid 6), #34 (Node 26 types, while the game runs Node 22) and #35 (TypeScript 7) were major
+versions: the server's settings had never excluded them. Now they do.
+
+WRONG THEORY: #33 is harmless. A lint plugin, 0.4.26 to 0.5.8, listed as "minor"; the advice to Davin was to merge it after a quick test. The test: `npm ci` exits 1 with
+`ERESOLVE`, because 0.5 wants ESLint 9 or 10 and the client has 8.57.1. The Docker build runs `npm ci`, so the next deploy would have failed. For versions below 1.0, "minor" can break things.
+Dependabot now skips it.
+
+Also seen: `npm run lint` in the client has never worked here; ESLint finds no configuration file. Not changed.

@@ -1,4 +1,5 @@
 version: 2
+# Major versions are left out everywhere: they need a person.
 updates:
   - package-ecosystem: "npm"
     directory: "/"
@@ -11,8 +12,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
-  # The part that runs in players' browsers. Major versions are left out: they need a person.
+  # The part that runs in players' browsers.
   # The Docker build makes the client from source; the committed public/ needs `npm run client:build`.
   - package-ecosystem: "npm"
     directory: "/client"
@@ -29,3 +34,6 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+      # 0.5 needs ESLint 9; the client has 8, and `npm ci` then fails (PR #33). Remove this with an ESLint upgrade.
+      - dependency-name: "eslint-plugin-react-refresh"
+        versions: [">=0.5.0"]
