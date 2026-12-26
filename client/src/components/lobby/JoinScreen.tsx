@@ -274,7 +274,7 @@ export function JoinScreen({ onViewProfile, onViewLeaderboard, onCreateProfile, 
             </button>
           )}
         </div>
-        <p className="text-center text-sm text-emerald-200">
+        <p className="mt-4 text-center text-sm text-emerald-200">
           One of the{' '}
           <a
             href="https://emptyfolderprojects.ca"
