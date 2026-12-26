@@ -135,6 +135,17 @@ export function AboutPage({ onBack, onViewPrivacy }: AboutPageProps) {
 
         {/* Footer */}
         <div className="text-center space-y-3">
+          <p className={`text-sm ${isLight ? 'text-emerald-800' : 'text-emerald-100'}`}>
+            This game is one of the{' '}
+            <a
+              href="https://emptyfolderprojects.ca"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`underline ${isLight ? 'text-emerald-600 hover:text-emerald-800' : 'text-emerald-300 hover:text-emerald-100'}`}
+            >
+              Empty Folder Projects
+            </a>.
+          </p>
           <button
             onClick={onViewPrivacy}
             className={`text-sm underline ${isLight ? 'text-emerald-600 hover:text-emerald-800' : 'text-emerald-300 hover:text-emerald-100'}`}

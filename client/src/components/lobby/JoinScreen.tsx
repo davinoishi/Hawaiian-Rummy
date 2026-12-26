@@ -274,6 +274,17 @@ export function JoinScreen({ onViewProfile, onViewLeaderboard, onCreateProfile, 
             </button>
           )}
         </div>
+        <p className="mt-4 text-center text-sm text-emerald-200">
+          One of the{' '}
+          <a
+            href="https://emptyfolderprojects.ca"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-emerald-300 hover:text-emerald-100 underline"
+          >
+            Empty Folder Projects
+          </a>
+        </p>
       </div>
     </div>
   );
