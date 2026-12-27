@@ -1221,3 +1221,7 @@ the newest that the plugin takes and one with no known security entries. `npm au
 
 Not deployed: the live game still runs the Vite 5 bundle. The entries were about Vite's development server, which the live game does not run,
 so this can wait for the next update.
+
+### Later, 26 Dec: the base image is watched too
+
+Dependabot now also checks the Dockerfile's Node image, minor and patch versions only. Until now that image was raised by hand.
