@@ -37,3 +37,18 @@ updates:
       # 0.5 needs ESLint 9; the client has 8, and `npm ci` then fails (PR #33). Remove this with an ESLint upgrade.
       - dependency-name: "eslint-plugin-react-refresh"
         versions: [">=0.5.0"]
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      docker-updates:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
