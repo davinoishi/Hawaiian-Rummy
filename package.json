@@ -10,7 +10,8 @@
     "build": "tsc -p tsconfig.server.json",
     "client:dev": "cd client && npm run dev",
     "client:build": "cd client && npm run build",
-    "start:pm2": "pm2 start ecosystem.config.cjs"
+    "start:pm2": "pm2 start ecosystem.config.cjs",
+    "test": "node --import ./tests/register.mjs --no-warnings --test tests/*.test.mts"
   },
   "keywords": [],
   "author": "",
