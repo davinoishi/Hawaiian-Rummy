@@ -1225,3 +1225,25 @@ so this can wait for the next update.
 ### Later, 26 Dec: the base image is watched too
 
 Dependabot now also checks the Dockerfile's Node image, minor and patch versions only. Until now that image was raised by hand.
+
+## Session 14 — 2026-12-31 — first tests, with no packages installed (T-443)
+
+The repo had no tests. Packages can't be installed on AI-Workers, and `node_modules` isn't there, so the tests
+had to run on Node 24 alone.
+
+WRONG THEORY: **Node 24 runs the engine's TypeScript as it is.** It doesn't. First error: extensionless imports
+(`from './types'`). With a resolve hook for those, `--experimental-transform-types` failed next: "The requested
+module './types' does not provide an export named 'Rank'". The engine imports types as values
+(`import { Suit, Rank } from './types'`), which a bundler or `tsc` drops and Node's type stripping keeps.
+Fix, test-only: `tests/ts-loader.mjs` also removes from each `import { … }` the names the target exports only
+as `interface`/`type` (following `export *`), then calls Node's own `stripTypeScriptTypes`. The engine then
+loads: 109 exports.
+
+`tests/smoke.test.mts`, 6 tests against HOWTOPLAY.md: deck of 3×52 + 6 jokers with unique ids; sets accepted
+(incl. a wild) and refused (mixed ranks, 2 cards, all wild); runs accepted (incl. a Joker in a gap) and refused
+(mixed suits, 3 cards, a gap with no wild); points left in hand (Joker 50, 2 20, A 15, 10–K 10, 3–9 5).
+`npm test` → 6 pass. Negative: on a copy with `MIN_RUN_SIZE = 3`, 1 failure, the run test. The engine prints its
+`[RUN]` debug lines during the tests; left as they are.
+
+Not committed or pushed: GitHub work needs Davin's approval. These tests don't load any package, so they won't
+catch a dependency update breaking the server; they guard the rules.
